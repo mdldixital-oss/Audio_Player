@@ -7,8 +7,8 @@ on:
   workflow_dispatch:
 
 env:
-  # A mesma versión de HISE que usas en Windows
-  HISE_REF: "v4.9.7"
+  # HISE 4.9.7, commit do 28-12-2026. A etiqueta "v4.9.7" non compila (fáltalle un cambio).
+  HISE_REF: "7258ffd2d7fb3ccca6e15d579fea9e8ceeae2e94"
 
 jobs:
   build:
@@ -20,7 +20,7 @@ jobs:
 
     steps:
       - name: Descargar o proxecto
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           path: project
           lfs: true
@@ -45,8 +45,11 @@ jobs:
 
       - name: Descargar HISE
         run: |
-          git clone --depth 1 --branch "$HISE_REF" https://github.com/christophhart/HISE.git HISE
+          git init -q HISE
           cd HISE
+          git remote add origin https://github.com/christophhart/HISE.git
+          git fetch --depth 1 origin "$HISE_REF"
+          git checkout -q FETCH_HEAD
           git submodule update --init --depth 1 JUCE
           (cd tools/SDK && tar -xf sdk.zip)
           chmod +x JUCE/projucer/Projucer.app/Contents/MacOS/Projucer tools/projucer/xcbeautify

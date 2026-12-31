@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ContentProperties DeviceType="Desktop">
+  <Component type="ScriptPanel" id="Background" x="0" y="0" width="900" height="740"/>
+  <Component type="ScriptPanel" id="Header" x="20" y="16" width="860" height="70"/>
+  <Component type="ScriptPanel" id="Progress" x="20" y="96" width="860" height="26"
+             allowCallbacks="Clicks, Hover &amp; Dragging"/>
+  <Component type="ScriptSlider" id="Volume" x="552" y="314" style="Horizontal"
+             middlePosition="-18.0" stepSize="0.1000000014901161" min="-60"
+             max="0" suffix=" dB" mode="Decibel" defaultValue="-6.0" itemColour="4281310830"
+             itemColour2="4281086266" bgColour="4281086266" textColour="4293322987"
+             width="176" height="28" showValuePopup="Above" tooltip="Control do volume"/>
+  <Component type="ScriptedViewport" id="List" x="36" y="396" fontSize="15.0"
+             alignment="left" bgColour="4279638045" itemColour="4281310830"
+             itemColour2="4280296234" textColour="4293322987" saveInPreset="0"
+             width="828" height="288" scrollBarThickness="12" autoHide="0">
+    <Component type="ScriptPanel" id="ListRows" x="0" y="0" parentComponent="List"
+               allowCallbacks="Clicks, Hover &amp; Dragging" width="814" height="288"/>
+  </Component>
+  <Component type="ScriptPanel" id="PrevButton" x="115" y="175" width="80"
+             height="60" allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="RewButton" x="205" y="175" width="80"
+             height="60" allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="PauseButton" x="295" y="175" width="80"
+             height="60" allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="PlayButton" x="385" y="140" width="130"
+             height="130" allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="StopButton" x="525" y="175" width="80"
+             height="60" allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="FfwdButton" x="615" y="175" width="80"
+             height="60" allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="NextButton" x="705" y="175" width="80"
+             height="60" allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="ModeSimple" x="36" y="312" width="120"
+             height="32" allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="ModeContinuous" x="160" y="312" width="120"
+             height="32" allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="CueNextToggle" x="300" y="312" width="170"
+             height="32" allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="RepeatToggle" x="300" y="312" width="170"
+             height="32" allowCallbacks="Clicks &amp; Hover" visible="0"/>
+  <Component type="ScriptPanel" id="AudioSettings" x="744" y="312" width="120"
+             height="32" allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="ImportButton" x="36" y="356" width="120"
+             height="30" allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="OpenListButton" x="160" y="356" width="110"
+             height="30" allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="SaveListButton" x="274" y="356" width="110"
+             height="30" allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="RemoveButton" x="640" y="356" width="110"
+             height="30" allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="ClearButton" x="526" y="356" width="110"
+             height="30" allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="KeysButton" x="754" y="356" width="110"
+             height="30" allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="SettingsPopup" x="150" y="80" width="600"
+             height="460" allowCallbacks="Clicks Only" visible="0">
+    <Component type="ScriptFloatingTile" id="AudioTile" x="10" y="50" parentComponent="SettingsPopup"
+               width="580" height="290" ContentType="CustomSettings" bgColour="4278190080"
+               itemColour="0" itemColour2="0" Data="{&#10;  &quot;Driver&quot;: true,&#10;  &quot;Device&quot;: true,&#10;  &quot;Output&quot;: true,&#10;  &quot;BufferSize&quot;: true,&#10;  &quot;SampleRate&quot;: true,&#10;  &quot;GlobalBPM&quot;: false,&#10;  &quot;StreamingMode&quot;: false,&#10;  &quot;ScaleFactor&quot;: true,&#10;  &quot;VoiceAmountMultiplier&quot;: true,&#10;  &quot;ClearMidiCC&quot;: false,&#10;  &quot;SampleLocation&quot;: false,&#10;  &quot;DebugMode&quot;: false,&#10;  &quot;UseOpenGL&quot;: true,&#10;  &quot;ScaleFactorList&quot;: [&#10;    0.75,&#10;    1.0,&#10;    1.25,&#10;    1.5,&#10;    2.0&#10;  ]&#10;}"/>
+    <Component type="ScriptPanel" id="CloseSettings" x="480" y="12" width="100"
+               height="30" allowCallbacks="Clicks &amp; Hover" parentComponent="SettingsPopup"/>
+    <Component type="ScriptFloatingTile" id="MidiInputTile" x="10" y="372" parentComponent="SettingsPopup"
+               width="580" height="80" ContentType="MidiSources" bgColour="4278190080"
+               itemColour="0" itemColour2="0"/>
+  </Component>
+  <Component type="ScriptPanel" id="KeysPopup" x="90" y="60" width="720" height="500"
+             allowCallbacks="Clicks Only" visible="0">
+    <Component type="ScriptPanel" id="KeyChange_play" x="350" y="64" width="100"
+               height="36" allowCallbacks="Clicks &amp; Hover" parentComponent="KeysPopup"/>
+    <Component type="ScriptPanel" id="KeyChange_pause" x="350" y="116" width="100"
+               height="36" allowCallbacks="Clicks &amp; Hover" parentComponent="KeysPopup"/>
+    <Component type="ScriptPanel" id="KeyChange_stop" x="350" y="168" width="100"
+               height="36" allowCallbacks="Clicks &amp; Hover" parentComponent="KeysPopup"/>
+    <Component type="ScriptPanel" id="KeyChange_prev" x="350" y="220" width="100"
+               height="36" allowCallbacks="Clicks &amp; Hover" parentComponent="KeysPopup"/>
+    <Component type="ScriptPanel" id="KeyChange_next" x="350" y="272" width="100"
+               height="36" allowCallbacks="Clicks &amp; Hover" parentComponent="KeysPopup"/>
+    <Component type="ScriptPanel" id="KeysDefaults" x="20" y="450" width="160"
+               height="32" allowCallbacks="Clicks &amp; Hover" parentComponent="KeysPopup"/>
+    <Component type="ScriptPanel" id="KeysClose" x="600" y="450" width="100"
+               height="32" allowCallbacks="Clicks &amp; Hover" parentComponent="KeysPopup"/>
+    <Component type="ScriptPanel" id="MidiLearn_play" x="600" y="64" width="100"
+               height="36" allowCallbacks="Clicks &amp; Hover" parentComponent="KeysPopup"/>
+    <Component type="ScriptPanel" id="MidiLearn_pause" x="600" y="116" width="100"
+               height="36" allowCallbacks="Clicks &amp; Hover" parentComponent="KeysPopup"/>
+    <Component type="ScriptPanel" id="MidiLearn_stop" x="600" y="168" width="100"
+               height="36" allowCallbacks="Clicks &amp; Hover" parentComponent="KeysPopup"/>
+    <Component type="ScriptPanel" id="MidiLearn_prev" x="600" y="220" width="100"
+               height="36" allowCallbacks="Clicks &amp; Hover" parentComponent="KeysPopup"/>
+    <Component type="ScriptPanel" id="MidiLearn_next" x="600" y="272" width="100"
+               height="36" allowCallbacks="Clicks &amp; Hover" parentComponent="KeysPopup"/>
+    <Component type="ScriptPanel" id="MidiReset" x="190" y="450" width="160"
+               height="32" allowCallbacks="Clicks &amp; Hover" parentComponent="KeysPopup"/>
+    <Component type="ScriptLabel" id="OscPort" x="140" y="354" parentComponent="KeysPopup"
+               width="90" height="28" fontName="Arial Bold" fontSize="15" bgColour="4281086266"
+               itemColour="4281310830" textColour="4293322987" tooltip="OSC"
+               text="10023"/>
+  </Component>
+  <Component type="ScriptPanel" id="LangGL" x="36" y="706" width="40" height="24"
+             allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="LangES" x="80" y="706" width="40" height="24"
+             allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="LangEN" x="124" y="706" width="40" height="24"
+             allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="EditorButton" x="400" y="356" width="110"
+             height="30" allowCallbacks="Clicks &amp; Hover"/>
+  <Component type="ScriptPanel" id="EditorPopup" x="70" y="140" width="760"
+             height="400" allowCallbacks="Clicks Only" visible="0">
+    <Component type="ScriptPanel" id="EditWave" x="20" y="52" parentComponent="EditorPopup"
+               width="720" height="170" allowCallbacks="Clicks, Hover &amp; Dragging"/>
+    <Component type="ScriptPanel" id="EditListen" x="20" y="350" width="130"
+               height="32" allowCallbacks="Clicks &amp; Hover" parentComponent="EditorPopup"/>
+    <Component type="ScriptPanel" id="EditReset" x="160" y="350" width="130"
+               height="32" allowCallbacks="Clicks &amp; Hover" parentComponent="EditorPopup"/>
+    <Component type="ScriptPanel" id="EditClose" x="640" y="350" width="100"
+               height="32" allowCallbacks="Clicks &amp; Hover" parentComponent="EditorPopup"/>
+  </Component>
+</ContentProperties>

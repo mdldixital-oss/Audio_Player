@@ -1,0 +1,105 @@
+# Gardar no repositorio como: .github/workflows/build_mac.yml
+# Compila un proxecto de HISE como app standalone para macOS nun runner de GitHub.
+
+name: Build macOS
+
+on:
+  workflow_dispatch:
+
+env:
+  # A mesma versión de HISE que usas en Windows
+  HISE_REF: "v4.9.7"
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash   # activa "-e -o pipefail": para no primeiro erro
+
+    steps:
+      - name: Descargar o proxecto
+        uses: actions/checkout@v4
+        with:
+          path: project
+          lfs: true
+
+      - name: Comprobar o proxecto
+        run: |
+          cd project
+          for f in project_info.xml user_info.xml; do
+            [ -f "$f" ] || { echo "::error::Falta o ficheiro: $f"; exit 1; }
+          done
+          # Busca o XML do proxecto: ten que haber exactamente un
+          shopt -s nullglob
+          XMLS=(XmlPresetBackups/*.xml)
+          if [ "${#XMLS[@]}" -ne 1 ]; then
+            echo "::error::En XmlPresetBackups ten que haber un só XML e hai ${#XMLS[@]}: ${XMLS[*]}"
+            exit 1
+          fi
+          echo "PROJECT_XML=${XMLS[0]}" >> "$GITHUB_ENV"
+          # Git non garda cartafoles baleiros
+          mkdir -p AdditionalSourceCode AudioFiles Binaries DspNetworks Images \
+                   MidiFiles Presets SampleMaps Samples Scripts UserPresets XmlPresetBackups
+
+      - name: Descargar HISE
+        run: |
+          git clone --depth 1 --branch "$HISE_REF" https://github.com/christophhart/HISE.git HISE
+          cd HISE
+          git submodule update --init --depth 1 JUCE
+          (cd tools/SDK && tar -xf sdk.zip)
+          chmod +x JUCE/projucer/Projucer.app/Contents/MacOS/Projucer tools/projucer/xcbeautify
+
+      - name: Recuperar HISE compilado da caché
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: HISE/projects/standalone/Builds/MacOSX/build/CI/HISE.app
+          key: hise-app-macos15-${{ env.HISE_REF }}
+
+      - name: Compilar HISE
+        if: steps.cache.outputs.cache-hit != 'true'
+        working-directory: HISE
+        run: |
+          JUCE/projucer/Projucer.app/Contents/MacOS/Projucer --resave "projects/standalone/HISE Standalone.jucer"
+          # HISE só se usa aquí para exportar, así que abonda con arm64 (a app sae universal)
+          xcodebuild -project "projects/standalone/Builds/MacOSX/HISE Standalone.xcodeproj" \
+            -configuration CI ARCHS=arm64 \
+            | tools/projucer/xcbeautify --renderer github-actions
+
+      - name: Gardar HISE na caché
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: HISE/projects/standalone/Builds/MacOSX/build/CI/HISE.app
+          key: hise-app-macos15-${{ env.HISE_REF }}
+
+      - name: Exportar e compilar a app
+        run: |
+          HISE_BIN="$GITHUB_WORKSPACE/HISE/projects/standalone/Builds/MacOSX/build/CI/HISE.app/Contents/MacOS/HISE"
+          PROJECT="$GITHUB_WORKSPACE/project"
+          mkdir -p out
+
+          "$HISE_BIN" set_project_folder -p:"$PROJECT"
+          # Quita -nolto para a versión final (máis optimizada, pero tarda máis)
+          "$HISE_BIN" export_ci "$PROJECT_XML" -t:standalone -a:x64 -nolto
+          bash "$PROJECT/Binaries/batchCompileOSX"
+
+          find "$PROJECT/Binaries" -type d -name "*.app" -prune -exec cp -R {} out/ \;
+          ls -d out/*.app
+
+      - name: Asinar (ad-hoc) e empaquetar
+        run: |
+          for p in out/*.app; do
+            codesign --force --deep --sign - "$p"
+            for b in "$p"/Contents/MacOS/*; do lipo -archs "$b"; done
+          done
+          ditto -c -k out app-macOS.zip
+
+      - name: Subir o resultado
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-macOS
+          path: app-macOS.zip
+          if-no-files-found: error
